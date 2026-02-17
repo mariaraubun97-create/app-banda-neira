@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BandaNeiraTrip - UI Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background-color: #e0f2fe;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .app-container {
+            max-width: 400px;
+            width: 100%;
+            background-color: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 1px solid rgba(0, 105, 148, 0.2);
+        }
+
+        .status-bar {
+            background-color: #006994;
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .header {
+            padding: 16px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: white;
+        }
+
+        .header h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #006994;
+            flex: 1;
+        }
+
+        .back-btn, .action-btn {
+            font-size: 20px;
+            color: #006994;
+            cursor: default;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .content {
+            padding: 16px;
+            background-color: #f8fafc;
+            min-height: 600px;
+        }
+
+        /* Komponen */
+        .search-bar {
+            background-color: white;
+            border: 1px solid #dee2e6;
+            border-radius: 30px;
+            padding: 12px 18px;
+            color: #adb5bd;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            font-size: 15px;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #006994, #0a4b6e);
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 24px;
+        }
+
+        .banner h3 {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        .banner p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 12px;
+        }
+
+        .btn-banner {
+            background-color: #ff8c42;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-block;
+        }
+
+        .section-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+        }
+
+        .kategori-grid {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .kategori-item {
+            flex: 1;
+            background: white;
+            border-radius: 16px;
+            padding: 12px 4px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            border: 1px solid #e9ecef;
+        }
+
+        .kategori-icon {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .kategori-item span {
+            font-size: 12px;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #edf2f7;
+        }
+
+        .card-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .badge {
+            background-color: #e6f7ff;
+            color: #006994;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .price {
+            font-weight: 700;
+            color: #006994;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background-color: #006994;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 16px;
+            width: 100%;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .btn-outline {
+            background-color: white;
+            color: #006994;
+            border: 1px solid #006994;
+            padding: 12px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .bottom-nav {
+            display: flex;
+            justify-content: space-around;
+            padding: 12px 16px;
+            background-color: white;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .nav-item {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .nav-item.active {
+            color: #006994;
+            font-weight: 500;
+        }
+
+        .filter-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .itinerary-day {
+            border-left: 3px solid #006994;
+            padding-left: 12px;
+            margin-bottom: 20px;
+        }
+
+        .itinerary-time {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e9ecef;
+            margin: 16px 0;
+        }
+
+        .payment-method {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            margin-bottom: 8px;
+        }
+
+        .total-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #006994;
+        }
+
+        /* Tab */
+        .tab-container {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 30px;
+            background: white;
+            border: 1px solid #dee2e6;
+            color: #64748b;
+        }
+        .tab.active {
+            background: #006994;
+            color: white;
+            border-color: #006994;
+        }
+    </style>
+</head>
+<body>
+    <!-- 1. HALAMAN BERANDA -->
+    <div class="app-container">
+        <div class="status-bar">
+            <span>📱 12:34</span>
+            <span>📶 🔋 100%</span>
+        </div>
+        <div class="header">
+            <div class="back-btn">📍</div>
+            <h2>BandaNeiraTrip</h2>
+            <div class="action-btn">🔔</div>
+            <div class="action-btn">👤</div>
+        </div>
+        <div class="content">
+            <div class="search-bar">🔍 Cari destinasi, aktivitas...</div>
+            
+            <div class="banner">
+                <h3>DISKON 20%</h3>
+                <p>Paket Hemat 3D2N mulai Rp 1,5jt</p>
+                <span class="btn-banner">Pesan Sekarang</span>
+            </div>
+
+            <div class="section-title">
+                <span>📌 KATEGORI</span>
+                <span style="color:#006994;">Lihat Semua</span>
+            </div>
+            <div class="kategori-grid">
+                <div class="kategori-item"><div class="kategori-icon">🏨</div><span>Hotel</span></div>
+                <div class="kategori-item"><div class="kategori-icon">✈️</div><span>Tiket</span></div>
+                <div class="kategori-item"><div class="kategori-icon">🏛️</div><span>Tur Sej</span></div>
+                <div class="kategori-item"><div class="kategori-icon">🤿</div><span>Snorkel</span></div>
+            </div>
+
+            <div class="section-title">🌴 PAKET WISATA POPULER</div>
+            <div class="card">
+                <div style="display:flex; gap:12px;">
+                    <div style="background:#d9eaf5; width:70px; height:70px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:30px;">🏝️</div>
+                    <div style="flex:1;">
+                        <div style="font-weight:600;">Banda Neira Explorer</div>
+                        <div style="color:#f5a623; font-size:14px;">⭐⭐⭐⭐⭐ 4.8 (120)</div>
+                        <div style="color:#64748b; font-size:14px;">📅 3 Hari 2 Malam</div>
+                        <div class="price">Rp 2.500.000/org</div>
+                    </div>
+                </div>
+                <div style="margin-top:12px;"><span class="badge">Populer</span> <span class="badge">Termasuk makan</span></div>
+                <div style="text-align:right; margin-top:8px;"><span class="btn-outline" style="display:inline-block; padding:8px 16px;">Lihat Detail</span></div>
+            </div>
+
+            <div class="card">
+                <div style="display:flex; gap:12px;">
+                    <div style="background:#d9eaf5; width:70px; height:70px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:30px;">🤿</div>
+                    <div style="flex:1;">
+                        <div style="font-weight:600;">Snorkeling Paradise</div>
+                        <div style="color:#f5a623; font-size:14px;">⭐⭐⭐⭐⭐ 4.9 (85)</div>
+                        <div style="color:#64748b; font-size:14px;">🐠 Spot: Pulau Ai, Hatta</div>
+                        <div class="price">Rp 450.000/org</div>
+                    </div>
+                </div>
+                <div style="margin-top:8px;"><span class="badge">Termasuk peralatan</span></div>
+                <div style="text-align:right; margin-top:8px;"><span class="btn-outline" style="display:inline-block; padding:8px 16px;">Lihat Detail</span></div>
+            </div>
+
+            <div class="section-title">🏨 REKOMENDASI PENGINAPAN</div>
+            <div style="display:flex; gap:12px; margin-bottom:16px;">
+                <div style="flex:1; background:white; border-radius:16px; padding:12px; text-align:center; border:1px solid #e9ecef;"><div style="font-size:28px;">🏡</div><span>Mahera</span></div>
+                <div style="flex:1; background:white; border-radius:16px; padding:12px; text-align:center; border:1px solid #e9ecef;"><div style="font-size:28px;">🏢</div><span>Hotel Banda</span></div>
+                <div style="flex:1; background:white; border-radius:16px; padding:12px; text-align:center; border:1px solid #e9ecef;"><div style="font-size:28px;">🏠</div><span>Homestay</span></div>
+            </div>
+        </div>
+        <div class="bottom-nav">
+            <div class="nav-item active">⌂<br>Beranda</div>
+            <div class="nav-item">🔍<br>Cari</div>
+            <div class="nav-item">📋<br>Booking</div>
+            <div class="nav-item">👤<br>Profil</div>
+        </div>
+    </div>
+
+    <!-- 2. HALAMAN HASIL PENCARIAN -->
+    <div class="app-container">
+        <div class="status-bar"><span>📱 12:34</span><span>📶 🔋 100%</span></div>
+        <div class="header">
+            <div class="back-btn">←</div>
+            <h2>Hasil Pencarian</h2>
+            <div class="action-btn">🔍</div>
+        </div>
+        <div class="content">
+            <div style="background:#e6f7ff; padding:12px; border-radius:16px; margin-bottom:16px;">
+                📍 Banda Neira • 12-15 Mar 2024 • 2 Orang<br>
+                <span style="color:#006994;">[Ubah Pencarian]</span>
+            </div>
+            <div class="filter-row">
+                <span style="font-weight:600;">URUTKAN: Terpopuler ▼</span>
+                <span style="color:#006994;">FILTER</span>
+            </div>
+
+            <div class="card">
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="font-weight:600;">✈️ PENERBANGAN (3 hasil)</span>
+                    <span class="badge">✅ Tersedia</span>
+                </div>
+                <div style="margin-top:8px;">Garuda Indonesia • 2 jam 15 menit</div>
+                <div class="price">Rp 1.200.000/orang</div>
+                <div style="text-align:right; margin-top:8px;"><span class="btn-outline" style="display:inline-block; padding:6px 16px;">Pilih</span></div>
+            </div>
+
+            <div class="card">
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="font-weight:600;">🚤 FERRY (5 hasil)</span>
+                    <span class="badge">✅ Tersedia</span>
+                </div>
+                <div style="margin-top:8px;">Ferry Express • 4 jam</div>
+                <div class="price">Rp 350.000/orang</div>
+                <div style="color:#e67e22; font-size:13px;">⚠️ Cuaca: Berpotensi gelombang tinggi</div>
+                <div style="text-align:right; margin-top:8px;"><span class="btn-outline" style="display:inline-block; padding:6px 16px;">Pilih</span></div>
+            </div>
+
+            <div class="card">
+                <div style="font-weight:600;">🏨 PENGINAPAN (8 hasil)</div>
+                <div>⭐ 4.5 • Hotel Mahera</div>
+                <div style="color:#64748b;">📍 Pusat Kota • Sarapan included</div>
+                <div class="price">Rp 850.000/malam</div>
+                <div style="color:#64748b; font-size:13px;">🏊 Kolam Renang • WiFi • AC</div>
+                <div style="text-align:right; margin-top:8px;"><span class="btn-outline" style="display:inline-block; padding:6px 16px;">Lihat Detail</span></div>
+            </div>
+        </div>
+        <div class="bottom-nav">
+            <div class="nav-item">⌂</div><div class="nav-item active">🔍</div><div class="nav-item">📋</div><div class="nav-item">👤</div>
+        </div>
+    </div>
+
+    <!-- 3. HALAMAN DETAIL LAYANAN -->
+    <div class="app-container">
+        <div class="status-bar"><span>📱 12:34</span><span>📶 🔋 100%</span></div>
+        <div class="header">
+            <div class="back-btn">←</div>
+            <h2>Detail Layanan</h2>
+            <div class="action-btn">🤍</div>
+            <div class="action-btn">📤</div>
+        </div>
+        <div class="content">
+            <div style="background:#d9eaf5; height:180px; border-radius:20px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; font-size:48px;">🏨 📸</div>
+            
+            <h3 style="font-size:20px; color:#0f172a;">Hotel Mahera</h3>
+            <div style="color:#f5a623; margin-bottom:8px;">⭐⭐⭐⭐⭐ 4.5 (156 ulasan) • 📍 Pusat Kota</div>
+
+            <div class="section-title">📋 DESKRIPSI</div>
+            <p style="color:#334155; margin-bottom:16px;">Hotel bersejarah dengan arsitektur kolonial, pemandangan laut langsung dari kamar. Tersedia restoran seafood, spa, dan layanan antar-jemput. <span style="color:#006994;">Baca Selengkapnya...</span></p>
+
+            <div class="section-title">📋 FASILITAS</div>
+            <div style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                <span class="badge">🏊 Kolam Renang</span>
+                <span class="badge">🍳 Sarapan</span>
+                <span class="badge">WiFi</span>
+                <span class="badge">AC</span>
+                <span class="badge">🅿️ Parkir</span>
+            </div>
+
+            <div class="section-title">📋 KETERSEDIAAN KAMAR</div>
+            <div style="display:flex; gap:8px; margin-bottom:16px;">
+                <div style="background:#d4edda; padding:10px; border-radius:12px; text-align:center; flex:1;">12 Mar<br>Tersedia</div>
+                <div style="background:#d4edda; padding:10px; border-radius:12px; text-align:center; flex:1;">13 Mar<br>Tersedia</div>
+                <div style="background:#d4edda; padding:10px; border-radius:12px; text-align:center; flex:1;">14 Mar<br>Tersedia</div>
+                <div style="background:#f8d7da; padding:10px; border-radius:12px; text-align:center; flex:1;">15 Mar<br>Penuh</div>
+            </div>
+
+            <div class="price" style="font-size:20px; margin-bottom:16px;">💰 Rp 850.000/malam</div>
+
+            <div class="section-title">⭐ ULASAN PENGUNJUNG</div>
+            <div style="background:#f1f5f9; padding:12px; border-radius:12px; margin-bottom:16px;">
+                <span style="font-weight:600;">Andi P.</span> ⭐⭐⭐⭐⭐<br>
+                "Pemandangan lautnya luar biasa! Kamar bersih"
+            </div>
+
+            <div style="background:#e2e8f0; height:100px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:16px;">🗺️ MAP PREVIEW</div>
+
+            <div style="display:flex; gap:8px;">
+                <div class="btn-outline" style="flex:1;">🛒 TAMBAH KE KERANJANG</div>
+                <div class="btn-primary" style="flex:1; padding:12px;">🔖 PESAN SEKARANG</div>
+            </div>
+        </div>
+        <div class="bottom-nav"><div class="nav-item">⌂</div><div class="nav-item">🔍</div><div class="nav-item">📋</div><div class="nav-item">👤</div></div>
+    </div>
+
+    <!-- 4. HALAMAN KERANJANG & CHECKOUT -->
+    <div class="app-container">
+        <div class="status-bar"><span>📱 12:34</span><span>📶 🔋 100%</span></div>
+        <div class="header">
+            <div class="back-btn">←</div>
+            <h2>Keranjang (3 item)</h2>
+            <div class="action-btn">🗑️</div>
+        </div>
+        <div class="content">
+            <div class="section-title">📋 RINCIAN PESANAN</div>
+            
+            <div class="card">
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="font-weight:600;">✈️ Garuda Indonesia</span>
+                    <span style="color:#dc2626;">Hapus</span>
+                </div>
+                <div style="color:#475569;">12 Mar 2024 • 2 Orang</div>
+                <div class="price">Rp 2.400.000</div>
+            </div>
+
+            <div class="card">
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="font-weight:600;">🏨 Hotel Mahera - Deluxe</span>
+                    <span style="color:#dc2626;">Hapus</span>
+                </div>
+                <div style="color:#475569;">12-14 Mar 2024 • 2 Malam</div>
+                <div class="price">Rp 1.700.000</div>
+            </div>
+
+            <div class="card">
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="font-weight:600;">🤿 Snorkeling 3 Pulau</span>
+                    <span style="color:#dc2626;">Hapus</span>
+                </div>
+                <div style="color:#475569;">13 Mar 2024 • 2 Orang</div>
+                <div class="price">Rp 900.000</div>
+            </div>
+
+            <div style="background:#fef9e7; border:1px solid #ffd966; border-radius:16px; padding:16px; margin:16px 0;">
+                <span style="font-weight:600;">🔥 PAKET HEMAT</span><br>
+                Transportasi + Hotel + Snorkeling<br>
+                <span style="color:#006994; font-weight:600;">Hemat Rp 500.000!</span><br>
+                <span class="btn-outline" style="display:inline-block; margin-top:8px;">Gunakan Paket Ini</span>
+            </div>
+
+            <div style="background:white; border-radius:16px; padding:16px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                    <span>Total Harga</span><span>Rp 5.000.000</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px; color:#16a34a;">
+                    <span>Diskon Paket</span><span>-Rp 500.000</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                    <span>Biaya Layanan</span><span>Rp 25.000</span>
+                </div>
+                <div class="divider"></div>
+                <div style="display:flex; justify-content:space-between; font-weight:700; font-size:18px;">
+                    <span>TOTAL BAYAR</span><span class="total-price">Rp 4.525.000</span>
+                </div>
+            </div>
+
+            <div class="btn-primary" style="margin-top:20px;">⏩ LANJUTKAN KE PEMBAYARAN</div>
+        </div>
+        <div class="bottom-nav"><div class="nav-item">⌂</div><div class="nav-item">🔍</div><div class="nav-item active">📋</div><div class="nav-item">👤</div></div>
+    </div>
+
+    <!-- 5. HALAMAN MY BOOKING / ITINERARY -->
+    <div class="app-container">
+        <div class="status-bar"><span>📱 12:34</span><span>📶 🔋 100%</span></div>
+        <div class="header">
+            <div class="back-btn">←</div>
+            <h2>Perjalanan Saya</h2>
+            <div class="action-btn">🔔</div>
+        </div>
+        <div class="content">
+            <div class="tab-container">
+                <div class="tab active">AKTIF</div>
+                <div class="tab">RIWAYAT</div>
+                <div class="tab">BATAL</div>
+            </div>
+
+            <div class="card">
+                <div style="display:flex; gap:12px;">
+                    <div style="background:#d9eaf5; width:50px; height:50px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:24px;">🧳</div>
+                    <div style="flex:1;">
+                        <div style="font-weight:600;">Banda Neira Explorer</div>
+                        <div>📅 12-15 Mar 2024 • 3H2M</div>
+                        <span class="badge" style="background:#d4edda; color:#0f5132;">✅ Terkonfirmasi</span> Kode: BNT12345
+                    </div>
+                </div>
+                <div class="divider"></div>
+                <div class="itinerary-day">
+                    <div class="itinerary-time">12 Mar, 08:00 | ✈️ Berangkat Jakarta</div>
+                    <div class="itinerary-time">12 Mar, 11:30 | 🏨 Check-in Hotel</div>
+                    <div class="itinerary-time">13 Mar, 09:00 | 🤿 Snorkeling Pulau Ai</div>
+                </div>
+                <div style="display:flex; gap:8px; margin-top:12px;">
+                    <span class="btn-outline" style="flex:1; padding:8px;">📍 Lihat Peta</span>
+                    <span class="btn-outline" style="flex:1; padding:8px;">📄 Unduh E-Tiket</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="display:flex; gap:12px;">
+                    <div style="background:#d9eaf5; width:50px; height:50px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:24px;">🤿</div>
+                    <div style="flex:1;">
+                        <div style="font-weight:600;">Snorkeling Paradise</div>
+                        <div>📅 13 Mar 2024 • 1 Hari</div>
+                        <span class="badge" style="background:#d4edda; color:#0f5132;">✅ Terkonfirmasi</span> Kode: SNP67890
+                    </div>
+                </div>
+                <div style="margin-top:8px; color:#334155;">
+                    📋 Meeting point: Dermaga Hotel Mahera 08:00<br>
+                    Peralatan lengkap • Makan siang included
+                </div>
+                <div style="display:flex; gap:8px; margin-top:12px;">
+                    <span class="btn-outline" style="flex:1;">📄 Unduh Voucher</span>
+                    <span class="btn-outline" style="flex:1;">📞 Hubungi</span>
+                </div>
+            </div>
+
+            <div class="section-title">🔜 AKAN DATANG</div>
+            <div class="card" style="background:#fff3cd;">
+                <div style="display:flex; gap:12px;">
+                    <div style="background:#ffe69c; width:50px; height:50px; border-radius:12px; display:flex; align-items:center; justify-content:center;">🏨</div>
+                    <div>
+                        <div style="font-weight:600;">Hotel Mahera</div>
+                        <div>📅 20-22 Apr 2024 • 2 Malam</div>
+                        <span class="badge" style="background:#fff3cd; color:#856404;">⏳ Menunggu Pembayaran</span>
+                        <div style="margin-top:4px;">Sisa waktu: 23:59:45</div>
+                    </div>
+                </div>
+                <div style="display:flex; gap:8px; margin-top:12px;">
+                    <span class="btn-primary" style="flex:1; padding:10px;">💳 Bayar Sekarang</span>
+                    <span class="btn-outline" style="flex:1; padding:10px;">❌ Batalkan</span>
+                </div>
+            </div>
+        </div>
+        <div class="bottom-nav"><div class="nav-item">⌂</div><div class="nav-item">🔍</div><div class="nav-item active">📋</div><div class="nav-item">👤</div></div>
+    </div>
+    
+    <div style="text-align:center; margin:20px; color:#006994; font-weight:500;">© 2024 BandaNeiraTrip - Rancangan Antarmuka</div>
+</body>
+</html>
